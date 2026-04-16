@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Local Storage Sync",
+  "version": "1.0.0",
+  "description": "Sync selected localStorage values between source and target domains.",
+  "icons": {
+    "16": "icon-16.png",
+    "32": "icon-32.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "permissions": ["tabs", "storage", "scripting"],
+  "host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open Local Storage Sync settings"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["content-source.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*/*"],
+      "js": ["content-target.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page-source-bridge.js", "page-target-bridge.js"],
+      "matches": ["https://*/*"]
+    }
+  ]
+}

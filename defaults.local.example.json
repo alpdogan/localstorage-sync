@@ -1,0 +1,10 @@
+{
+  "sourceDomains": [
+    "https://source.example.test"
+  ],
+  "targetDomains": [
+    "https://target.example.test"
+  ],
+  "storageKeys": ["sessionKey"],
+  "confirmReloadForKeys": ["sessionKey"]
+}

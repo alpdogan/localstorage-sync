@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Storage Sync Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="brand">
+          <img src="icon-128.png" alt="Local Storage Sync logo" class="brand__icon" />
+          <div>
+            <p class="eyebrow">LocalStorage Sync</p>
+            <h1>Extension Settings</h1>
+          </div>
+        </div>
+        <p class="hero__text">
+          Choose which source domains publish values, which target domains receive them,
+          and which `localStorage` keys stay in sync.
+        </p>
+      </header>
+
+      <section class="card">
+        <label class="field">
+          <span>Source domains</span>
+          <textarea id="sourceDomains" rows="5" spellcheck="false"></textarea>
+          <small>One origin per line. Example: `https://source.example.test`</small>
+        </label>
+
+        <label class="field">
+          <span>Target domains</span>
+          <textarea id="targetDomains" rows="5" spellcheck="false"></textarea>
+          <small>One origin per line. Example: `https://target.example.test`</small>
+        </label>
+
+        <label class="field">
+          <span>Synced localStorage keys</span>
+          <textarea id="storageKeys" rows="5" spellcheck="false"></textarea>
+          <small>One key per line. Example: `sessionKey`</small>
+        </label>
+
+        <label class="field">
+          <span>Prompt page reload for these keys</span>
+          <textarea id="confirmReloadForKeys" rows="4" spellcheck="false"></textarea>
+          <small>
+            When one of these keys changes on target pages, the user sees a reload
+            confirmation dialog.
+          </small>
+        </label>
+
+        <div class="actions">
+          <button id="saveButton" class="button button--primary">Save settings</button>
+          <button id="resetButton" class="button" type="button">Reset defaults</button>
+          <span id="statusMessage" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </section>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>
