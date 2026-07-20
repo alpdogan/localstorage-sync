@@ -14,14 +14,6 @@
     }
 
     injectPageScript("page-source-bridge.js", () => {
-      window.dispatchEvent(
-        new window.CustomEvent("TOKEN_SYNC_SOURCE_CONFIG", {
-          detail: {
-            storageKeys: Array.isArray(storageKeys) ? storageKeys : []
-          }
-        })
-      );
-
       window.addEventListener("TOKEN_SYNC_SOURCE_STORAGE_CHANGED", (event) => {
         const key = event?.detail?.key;
         const value = event?.detail?.value;
@@ -36,6 +28,14 @@
           value
         });
       });
+
+      window.dispatchEvent(
+        new window.CustomEvent("TOKEN_SYNC_SOURCE_CONFIG", {
+          detail: {
+            storageKeys: Array.isArray(storageKeys) ? storageKeys : []
+          }
+        })
+      );
     });
   });
 
