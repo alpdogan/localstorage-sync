@@ -10,7 +10,11 @@
     "128": "icon-128.png"
   },
   "permissions": ["tabs", "storage", "scripting"],
-  "host_permissions": ["https://*/*"],
+  "host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "https://localhost/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
@@ -20,12 +24,20 @@
   "options_page": "options.html",
   "content_scripts": [
     {
-      "matches": ["https://*/*"],
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "https://localhost/*"
+      ],
       "js": ["content-source.js"],
       "run_at": "document_start"
     },
     {
-      "matches": ["https://*/*"],
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "https://localhost/*"
+      ],
       "js": ["content-target.js"],
       "run_at": "document_start"
     }
@@ -33,7 +45,11 @@
   "web_accessible_resources": [
     {
       "resources": ["page-source-bridge.js", "page-target-bridge.js"],
-      "matches": ["https://*/*"]
+      "matches": [
+        "https://*/*",
+        "http://localhost/*",
+        "https://localhost/*"
+      ]
     }
   ]
 }
